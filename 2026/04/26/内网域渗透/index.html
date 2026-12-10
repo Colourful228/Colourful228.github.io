@@ -152,8 +152,12 @@
 <meta property="og:image" content="https://colourful228.github.io/2026/04/26/%E5%86%85%E7%BD%91%E5%9F%9F%E6%B8%97%E9%80%8F/image-20260507114908875.png">
 <meta property="og:image" content="https://colourful228.github.io/2026/04/26/%E5%86%85%E7%BD%91%E5%9F%9F%E6%B8%97%E9%80%8F/image-20260507114905443.png">
 <meta property="og:image" content="https://colourful228.github.io/2026/04/26/%E5%86%85%E7%BD%91%E5%9F%9F%E6%B8%97%E9%80%8F/image-20260507114903025.png">
+<meta property="og:image" content="https://colourful228.github.io/2026/04/26/%E5%86%85%E7%BD%91%E5%9F%9F%E6%B8%97%E9%80%8F/image-20261125192847462.png">
+<meta property="og:image" content="https://colourful228.github.io/2026/04/26/%E5%86%85%E7%BD%91%E5%9F%9F%E6%B8%97%E9%80%8F/image-20261125193207339.png">
+<meta property="og:image" content="https://colourful228.github.io/2026/04/26/%E5%86%85%E7%BD%91%E5%9F%9F%E6%B8%97%E9%80%8F/image-20261125193341391.png">
+<meta property="og:image" content="https://colourful228.github.io/2026/04/26/%E5%86%85%E7%BD%91%E5%9F%9F%E6%B8%97%E9%80%8F/image-20261125193643940.png">
 <meta property="article:published_time" content="2026-04-26T07:14:48.000Z">
-<meta property="article:modified_time" content="2026-05-07T03:54:37.457Z">
+<meta property="article:modified_time" content="2026-11-25T12:24:50.171Z">
 <meta property="article:author" content="Colourful">
 <meta property="article:tag" content="渗透">
 <meta name="twitter:card" content="summary_large_image">
@@ -590,7 +594,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          4.7k 字
+          4.8k 字
         
       </span>
     
@@ -601,7 +605,7 @@
         
         
         
-          39 分钟
+          41 分钟
         
       </span>
     
@@ -729,7 +733,7 @@
               <p id="updated-time" class="note note-info" style="display: none">
                 
                   
-                    本文最后更新于 2026-05-07T11:54:37+08:00
+                    本文最后更新于 2026-11-25T20:24:50+08:00
                   
                   
 
@@ -1149,7 +1153,16 @@
 <p><img src="/2026/04/26/%E5%86%85%E7%BD%91%E5%9F%9F%E6%B8%97%E9%80%8F/image-20260507114905443.png" srcset="/img/loading.gif" lazyload alt="image-20260507114905443"></p>
 <h3 id="不可传递信任关系"><a href="#不可传递信任关系" class="headerlink" title="不可传递信任关系"></a>不可传递信任关系</h3><p>如果A域和B域之间的信任是不可传递的，或者B域和C域之间的信任是不可传递的，那么A域和C域之间不会自动创建信任关系。即A域中的资源可以访问B域但这个信任关系不可传递，或者B域和C域同理，那么A域的资源就不能访问C域的资源</p>
 <p><img src="/2026/04/26/%E5%86%85%E7%BD%91%E5%9F%9F%E6%B8%97%E9%80%8F/image-20260507114903025.png" srcset="/img/loading.gif" lazyload alt="image-20260507114903025"></p>
-
+<h3 id="单向信任关系"><a href="#单向信任关系" class="headerlink" title="单向信任关系"></a>单向信任关系</h3><p>A中用户可以访问B域中的资源，但是B域用户无法访问A域资源，是否是可传递信任取决于创建的信任类型</p>
+<p><img src="/2026/04/26/%E5%86%85%E7%BD%91%E5%9F%9F%E6%B8%97%E9%80%8F/image-20261125192847462.png" srcset="/img/loading.gif" lazyload alt="image-20261125192847462"></p>
+<h3 id="双向信任关系"><a href="#双向信任关系" class="headerlink" title="双向信任关系"></a>双向信任关系</h3><p><strong>在域树种所有的域信任都是双向的、可传递的信任。</strong></p>
+<p><img src="/2026/04/26/%E5%86%85%E7%BD%91%E5%9F%9F%E6%B8%97%E9%80%8F/image-20261125193207339.png" srcset="/img/loading.gif" lazyload alt="image-20261125193207339"></p>
+<h3 id="内部信任关系"><a href="#内部信任关系" class="headerlink" title="内部信任关系"></a>内部信任关系</h3><p>内部信任关系就是在同一个域树种域之间的信任关系，这种信任关系是可传递的</p>
+<p><img src="/2026/04/26/%E5%86%85%E7%BD%91%E5%9F%9F%E6%B8%97%E9%80%8F/image-20261125193341391.png" srcset="/img/loading.gif" lazyload alt="image-20261125193341391"></p>
+<h3 id="外部信任关系"><a href="#外部信任关系" class="headerlink" title="外部信任关系"></a>外部信任关系</h3><p>外部信任指不同域树之间域的信任关系，这种信任关系是单相或者双向不可传递的</p>
+<p>如图，A与B即为外部信任关系</p>
+<p><img src="/2026/04/26/%E5%86%85%E7%BD%91%E5%9F%9F%E6%B8%97%E9%80%8F/image-20261125193643940.png" srcset="/img/loading.gif" lazyload alt="image-20261125193643940"></p>
+<h1 id="工作组权限"><a href="#工作组权限" class="headerlink" title="工作组权限"></a>工作组权限</h1><h2 id="本地用户组介绍"><a href="#本地用户组介绍" class="headerlink" title="本地用户组介绍"></a>本地用户组介绍</h2>
                 
               </div>
             
@@ -1220,7 +1233,7 @@
       
         <div class="license-meta-item license-meta-date">
           <div>更新于</div>
-          <div>2026年5月7日</div>
+          <div>2026年11月25日</div>
         </div>
       
       
