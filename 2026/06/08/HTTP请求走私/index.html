@@ -33,7 +33,7 @@
 <meta property="og:image" content="https://colourful228.github.io/2026/06/08/HTTP%E8%AF%B7%E6%B1%82%E8%B5%B0%E7%A7%81/image-20260720174437279.png">
 <meta property="og:image" content="https://colourful228.github.io/2026/06/08/HTTP%E8%AF%B7%E6%B1%82%E8%B5%B0%E7%A7%81/image-20261211143438334.png">
 <meta property="article:published_time" content="2026-06-07T16:17:59.000Z">
-<meta property="article:modified_time" content="2026-12-13T06:58:21.631Z">
+<meta property="article:modified_time" content="2026-12-13T07:00:59.000Z">
 <meta property="article:author" content="Colourful">
 <meta property="article:tag" content="HTTP请求走私">
 <meta name="twitter:card" content="summary_large_image">
@@ -436,7 +436,7 @@
 
 
 <div id="banner" class="banner" parallax=true
-     style="background: none; background-size: cover;">
+     style="background: url('/img/M.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
@@ -513,77 +513,6 @@
 </div>
 
 
-<style>
-  /* 有视频的页面：全局背景层只保留视频，彻底移除静态背景图 */
-  #web_bg {
-    overflow: hidden;
-    background-image: none !important;
-  }
-
-  /* 视频全屏铺满整个页面（覆盖原静态背景位置） */
-  #web_bg video.banner-video {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    min-width: 100%;
-    min-height: 100%;
-    object-fit: cover;
-    z-index: 0;
-    opacity: 0;
-    transition: opacity 1.2s ease;
-  }
-
-  #web_bg video.banner-video.banner-video-ready {
-    opacity: 1;
-  }
-
-  /* 用户偏好减少动态效果时不播放视频，但也保持全屏、不露出静态图 */
-  @media (prefers-reduced-motion: reduce) {
-    #web_bg video.banner-video {
-      display: none;
-    }
-  }
-</style>
-<script>
-  (function () {
-    function injectBannerVideo() {
-      var webBg = document.getElementById("web_bg");
-      if (!webBg || webBg.querySelector("video.banner-video")) return;
-
-      // 移除静态背景图（backgroundize.js 会把它写成内联样式），只留视频
-      webBg.style.backgroundImage = "none";
-
-      var video = document.createElement("video");
-      video.className = "banner-video";
-      video.src = "/video/comment.mp4";
-      video.loop = true;
-      video.muted = true;       // 静音才能自动播放
-      video.autoplay = true;
-      video.setAttribute("playsinline", "");
-      video.setAttribute("preload", "auto");
-      video.setAttribute("aria-hidden", "true");
-
-      // 可以播放时淡入
-      video.addEventListener("canplay", function () {
-        video.classList.add("banner-video-ready");
-        var p = video.play();
-        if (p && p.catch) p.catch(function () {});
-      });
-
-      webBg.appendChild(video);
-    }
-
-    // 等待 load，确保 backgroundize.js 已先完成对 #web_bg 的处理，再覆盖为视频
-    if (document.readyState === "complete") {
-      injectBannerVideo();
-    } else {
-      window.addEventListener("load", injectBannerVideo);
-    }
-  })();
-</script>
-
 
 </div>
 
@@ -609,7 +538,7 @@
               <p id="updated-time" class="note note-info" style="display: none">
                 
                   
-                    本文最后更新于 2026-12-13T14:58:21+08:00
+                    本文最后更新于 2026-12-13T15:00:59+08:00
                   
                   
 

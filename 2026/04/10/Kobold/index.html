@@ -19,12 +19,12 @@
   <meta name="author" content="Colourful">
   <meta name="keywords" content="">
   
-    <meta name="description" content="UserFlag先用nmap扫一下 1nmap -A 10.129.21.13   22端口是ssh服务 80端口是web服务端，但无法重定向，需要在&#x2F;etc&#x2F;hosts添加 443端口也是web服务端  访问后看到了”coming soon”的按钮，但点击好像没用，又在最底下看到了&#x61;&#100;&#109;&#x69;&#110;&#x40;&#x6b;&#x6f;">
+    <meta name="description" content="UserFlag先用nmap扫一下 1nmap -A 10.129.21.13   22端口是ssh服务 80端口是web服务端，但无法重定向，需要在&#x2F;etc&#x2F;hosts添加 443端口也是web服务端  访问后看到了”coming soon”的按钮，但点击好像没用，又在最底下看到了&#x61;&#x64;&#x6d;&#x69;&#110;&#x40;&#107;&#111;">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Kobold">
 <meta property="og:url" content="https://colourful228.github.io/2026/04/10/Kobold/index.html">
 <meta property="og:site_name" content="Colourful">
-<meta property="og:description" content="UserFlag先用nmap扫一下 1nmap -A 10.129.21.13   22端口是ssh服务 80端口是web服务端，但无法重定向，需要在&#x2F;etc&#x2F;hosts添加 443端口也是web服务端  访问后看到了”coming soon”的按钮，但点击好像没用，又在最底下看到了&#x61;&#100;&#109;&#x69;&#110;&#x40;&#x6b;&#x6f;">
+<meta property="og:description" content="UserFlag先用nmap扫一下 1nmap -A 10.129.21.13   22端口是ssh服务 80端口是web服务端，但无法重定向，需要在&#x2F;etc&#x2F;hosts添加 443端口也是web服务端  访问后看到了”coming soon”的按钮，但点击好像没用，又在最底下看到了&#x61;&#x64;&#x6d;&#x69;&#110;&#x40;&#107;&#111;">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://colourful228.github.io/2026/04/10/Kobold/image-20260414004912958.png">
 <meta property="og:image" content="https://colourful228.github.io/2026/04/10/Kobold/image-20260414004910719.png">
@@ -457,7 +457,7 @@
 
 
 <div id="banner" class="banner" parallax=true
-     style="background: none; background-size: cover;">
+     style="background: url('/img/M.jpg') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
@@ -534,77 +534,6 @@
 </div>
 
 
-<style>
-  /* 有视频的页面：全局背景层只保留视频，彻底移除静态背景图 */
-  #web_bg {
-    overflow: hidden;
-    background-image: none !important;
-  }
-
-  /* 视频全屏铺满整个页面（覆盖原静态背景位置） */
-  #web_bg video.banner-video {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    min-width: 100%;
-    min-height: 100%;
-    object-fit: cover;
-    z-index: 0;
-    opacity: 0;
-    transition: opacity 1.2s ease;
-  }
-
-  #web_bg video.banner-video.banner-video-ready {
-    opacity: 1;
-  }
-
-  /* 用户偏好减少动态效果时不播放视频，但也保持全屏、不露出静态图 */
-  @media (prefers-reduced-motion: reduce) {
-    #web_bg video.banner-video {
-      display: none;
-    }
-  }
-</style>
-<script>
-  (function () {
-    function injectBannerVideo() {
-      var webBg = document.getElementById("web_bg");
-      if (!webBg || webBg.querySelector("video.banner-video")) return;
-
-      // 移除静态背景图（backgroundize.js 会把它写成内联样式），只留视频
-      webBg.style.backgroundImage = "none";
-
-      var video = document.createElement("video");
-      video.className = "banner-video";
-      video.src = "/video/comment.mp4";
-      video.loop = true;
-      video.muted = true;       // 静音才能自动播放
-      video.autoplay = true;
-      video.setAttribute("playsinline", "");
-      video.setAttribute("preload", "auto");
-      video.setAttribute("aria-hidden", "true");
-
-      // 可以播放时淡入
-      video.addEventListener("canplay", function () {
-        video.classList.add("banner-video-ready");
-        var p = video.play();
-        if (p && p.catch) p.catch(function () {});
-      });
-
-      webBg.appendChild(video);
-    }
-
-    // 等待 load，确保 backgroundize.js 已先完成对 #web_bg 的处理，再覆盖为视频
-    if (document.readyState === "complete") {
-      injectBannerVideo();
-    } else {
-      window.addEventListener("load", injectBannerVideo);
-    }
-  })();
-</script>
-
 
 </div>
 
@@ -648,7 +577,7 @@
 <p>80端口是web服务端，但无法重定向，需要在&#x2F;etc&#x2F;hosts添加</p>
 <p>443端口也是web服务端</p>
 <p><img src="/2026/04/10/Kobold/image-20260414004910719.png" srcset="/img/loading.gif" lazyload alt="image-20260414004910719"></p>
-<p>访问后看到了”coming soon”的按钮，但点击好像没用，又在最底下看到了<a href="mailto:&#x61;&#100;&#109;&#x69;&#110;&#x40;&#x6b;&#x6f;&#98;&#111;&#x6c;&#100;&#46;&#104;&#116;&#x62;">&#x61;&#100;&#109;&#x69;&#110;&#x40;&#x6b;&#x6f;&#98;&#111;&#x6c;&#100;&#46;&#104;&#116;&#x62;</a>，不知道有没有用</p>
+<p>访问后看到了”coming soon”的按钮，但点击好像没用，又在最底下看到了<a href="mailto:&#x61;&#x64;&#x6d;&#x69;&#110;&#x40;&#107;&#111;&#x62;&#111;&#x6c;&#x64;&#46;&#104;&#x74;&#x62;">&#x61;&#x64;&#x6d;&#x69;&#110;&#x40;&#107;&#111;&#x62;&#111;&#x6c;&#x64;&#46;&#104;&#x74;&#x62;</a>，不知道有没有用</p>
 <p><img src="/2026/04/10/Kobold/image-20260414004908168.png" srcset="/img/loading.gif" lazyload alt="image-20260414004908168"></p>
 <p>利用ffuf扫一下</p>
 <p>先从网站上下载SecLists：<a target="_blank" rel="noopener" href="https://github.com/danielmiessler/SecLists%EF%BC%8C%E5%A4%8D%E5%88%B6%E5%88%B0kali%E4%B8%AD%E7%84%B6%E5%90%8E%E8%A7%A3%E5%8E%8B%E7%BC%A9">https://github.com/danielmiessler/SecLists，复制到kali中然后解压缩</a></p>
