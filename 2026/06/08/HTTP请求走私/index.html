@@ -19,20 +19,21 @@
   <meta name="author" content="Colourful">
   <meta name="keywords" content="">
   
-    <meta name="description" content="参考文章：https:&#x2F;&#x2F;www.freebuf.com&#x2F;articles&#x2F;web&#x2F;243652.html  HTTP请求走私利用HTTP协议中请求和响应的解析和处理方式的不一致性，利用了HTTP协议中请求和响应的解析和处理方式的不一致性。攻击者通过构造特定的恶意请求，以欺骗服务器和代理服务器，从而绕过安全机制，执行未经授权的操作。 HTTP请求走私通常设计两个或多个HTTP请求组合，攻击者可以">
+    <meta name="description" content="一个关于HTTP请求的小知识……">
 <meta property="og:type" content="article">
 <meta property="og:title" content="HTTP请求走私">
 <meta property="og:url" content="https://colourful228.github.io/2026/06/08/HTTP%E8%AF%B7%E6%B1%82%E8%B5%B0%E7%A7%81/index.html">
 <meta property="og:site_name" content="Colourful">
-<meta property="og:description" content="参考文章：https:&#x2F;&#x2F;www.freebuf.com&#x2F;articles&#x2F;web&#x2F;243652.html  HTTP请求走私利用HTTP协议中请求和响应的解析和处理方式的不一致性，利用了HTTP协议中请求和响应的解析和处理方式的不一致性。攻击者通过构造特定的恶意请求，以欺骗服务器和代理服务器，从而绕过安全机制，执行未经授权的操作。 HTTP请求走私通常设计两个或多个HTTP请求组合，攻击者可以">
+<meta property="og:description" content="一个关于HTTP请求的小知识……">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://colourful228.github.io/2026/06/08/HTTP%E8%AF%B7%E6%B1%82%E8%B5%B0%E7%A7%81/1594912252.png">
 <meta property="og:image" content="https://colourful228.github.io/2026/06/08/HTTP%E8%AF%B7%E6%B1%82%E8%B5%B0%E7%A7%81/1594912267.png">
 <meta property="og:image" content="https://colourful228.github.io/2026/06/08/HTTP%E8%AF%B7%E6%B1%82%E8%B5%B0%E7%A7%81/image-20260719172908581.png">
 <meta property="og:image" content="https://colourful228.github.io/2026/06/08/HTTP%E8%AF%B7%E6%B1%82%E8%B5%B0%E7%A7%81/image-20260719172951754.png">
 <meta property="og:image" content="https://colourful228.github.io/2026/06/08/HTTP%E8%AF%B7%E6%B1%82%E8%B5%B0%E7%A7%81/image-20260720174437279.png">
+<meta property="og:image" content="https://colourful228.github.io/2026/06/08/HTTP%E8%AF%B7%E6%B1%82%E8%B5%B0%E7%A7%81/image-20261211143438334.png">
 <meta property="article:published_time" content="2026-06-07T16:17:59.000Z">
-<meta property="article:modified_time" content="2026-07-20T09:54:32.017Z">
+<meta property="article:modified_time" content="2026-12-13T06:58:21.631Z">
 <meta property="article:author" content="Colourful">
 <meta property="article:tag" content="HTTP请求走私">
 <meta name="twitter:card" content="summary_large_image">
@@ -469,7 +470,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          1.7k 字
+          2.9k 字
         
       </span>
     
@@ -480,7 +481,7 @@
         
         
         
-          14 分钟
+          25 分钟
         
       </span>
     
@@ -608,7 +609,7 @@
               <p id="updated-time" class="note note-info" style="display: none">
                 
                   
-                    本文最后更新于 2026-07-20T17:54:32+08:00
+                    本文最后更新于 2026-12-13T14:58:21+08:00
                   
                   
 
@@ -620,6 +621,7 @@
                 
                 <blockquote>
 <p>参考文章：<a target="_blank" rel="noopener" href="https://www.freebuf.com/articles/web/243652.html">https://www.freebuf.com/articles/web/243652.html</a></p>
+<p>官方靶场：<a target="_blank" rel="noopener" href="https://portswigger.net/web-security/request-smuggling/lab-basic-cl-te">https://portswigger.net/web-security/request-smuggling/lab-basic-cl-te</a></p>
 </blockquote>
 <h1 id="HTTP请求走私"><a href="#HTTP请求走私" class="headerlink" title="HTTP请求走私"></a>HTTP请求走私</h1><p>利用HTTP协议中请求和响应的解析和处理方式的不一致性，利用了HTTP协议中请求和响应的解析和处理方式的不一致性。攻击者通过构造特定的恶意请求，以欺骗服务器和代理服务器，从而绕过安全机制，执行未经授权的操作。</p>
 <p>HTTP请求走私通常设计两个或多个HTTP请求组合，攻击者可以利用HTTP报文中的头部或其他元数据来混淆和欺骗服务器或代理服务器的解析逻辑</p>
@@ -633,7 +635,7 @@
 <p>CL头是直接的：用于指定消息体的以字节为单位的长度。例如</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs bash">POST /search HTTP/1.1<br>Host: normal-website.com<br>Content-Type: application/x-www-form-urlencoded<br>Content-Length: 11<br><br>q=smuggling<br></code></pre></td></tr></table></figure>
 
-<p>该<code>Transfer-Encodeing</code>首标可以被用于指定该消息体的用途分块编码。这意味着消息正文包含一个或多个数据块。每个快均由以字节为单位的块大小（以十六进制表示）组成，后跟换行符，然后是块内容。该消息以大小为零的块终止。例如</p>
+<p>该<code>Transfer-Encodeing</code>首标可以被用于指定该消息体的用途分块编码。这意味着消息正文包含一个或多个数据块。每个数据块均由以字节为单位的块大小（以十六进制表示）组成，后跟换行符，然后是块内容。该消息以大小为零的块终止。例如</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs bash">POST /search HTTP/1.1<br>Host: normal-website.com<br>Content-Type: application/x-www-form-urlencoded<br>Transfer-Encoding: chunked<br><br>b<br>q=smuggling<br>0<br></code></pre></td></tr></table></figure>
 
 <p>由于HTTP规范提供了两种不同的方法来指定HTTP消息的长度因此单个消息可能会同时使用这两种方法，从而他们彼此冲突。HTTP规范试图通过指出如果CL和TE标头同时存在，CL则应忽略标头来防止此问题，当仅使用一台服务器时，这足以避免歧义，但是当将两个或多个服务器链接在一起时，这并不能避免歧义。在这种情况下，可能由于两个原有而出现的问题</p>
@@ -660,7 +662,7 @@
 <figure class="highlight nix"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs nix">aGET <span class="hljs-symbol">/</span> HTTP<span class="hljs-symbol">/1.1</span><br><span class="hljs-params">HOST:</span> test.com<br></code></pre></td></tr></table></figure>
 
 <p>从而实现了一次HTTP的请求攻击</p>
-<h2 id="CL-TE"><a href="#CL-TE" class="headerlink" title="CL-TE"></a>CL-TE</h2><p>就是当收到存在两个请求头的请求包时，前端代理服务器值只处理CL</p>
+<h2 id="CL-TE"><a href="#CL-TE" class="headerlink" title="CL-TE"></a>CL-TE</h2><p><code>CL-TE</code>就是当收到存在两个请求头的请求包时，前端代理服务器值只处理CL</p>
 <p>这一请求头，而后端服务器会蹲守RFC2616的规定，忽略掉CL，处理TE这一请求头。chunk传输数据格式</p>
 <figure class="highlight css"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs css"><span class="hljs-selector-attr">[chunk size]</span><span class="hljs-selector-attr">[\r\n]</span><span class="hljs-selector-attr">[chunk data]</span><span class="hljs-selector-attr">[\r\n]</span><span class="hljs-selector-attr">[chunk size]</span><span class="hljs-selector-attr">[\r\n]</span><span class="hljs-selector-attr">[chunk data]</span><span class="hljs-selector-attr">[\r\n]</span><span class="hljs-selector-attr">[chunk size = 0]</span><span class="hljs-selector-attr">[\r\n]</span><span class="hljs-selector-attr">[\r\n]</span><br></code></pre></td></tr></table></figure>
 
@@ -673,7 +675,36 @@
 <p>由于前端服务器处理CL，所以这个请求对于它来说是一个完整的请求，请求体的长度为6，也是</p>
 <figure class="highlight css"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs css"><span class="hljs-number">0</span>\<span class="hljs-attribute">r</span>\n<br>\<span class="hljs-attribute">r</span>\n<br><span class="hljs-selector-tag">G</span><br></code></pre></td></tr></table></figure>
 
-<p>当请求包经过代理服务端转发给后端服务器时，后端服务器处理TE，</p>
+<p>当请求包经过代理服务端转发给后端服务器时，后端服务器处理TE，当后端服务器读取到<code> 0\r\n\r\n</code>时，就会人物已经读取完毕，但是事实上还剩下一个字母G被留在了缓冲区中等待后续请求的到来。那这个时候当我们重复发送请求后，发送的请求再后端服务器就会进行拼接，也就是把留在缓存区的G拼接在下一个请求之前</p>
+<figure class="highlight nix"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs nix">GPOST <span class="hljs-symbol">/</span> HTTP<span class="hljs-operator">/</span><span class="hljs-number">1.1</span>\r\n<br><span class="hljs-params">Host:</span> test.com<br>……<br></code></pre></td></tr></table></figure>
+
+<p>这样就会导致服务器在解析时产生报错</p>
+<h2 id="TE-CL"><a href="#TE-CL" class="headerlink" title="TE-CL"></a>TE-CL</h2><p><code>TE-CL</code>就是当服务器收到存在两个请求头的请求包时，前端服务器处理TE请求头，后端服务器处理CL请求头</p>
+<p>构造数据包</p>
+<figure class="highlight livescript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs livescript">POST / HTTP/<span class="hljs-number">1.1</span><span class="hljs-string">\r\n</span><br>Host: acf41f441edb9dc9806dca7b00000035.web-security-academy.net<span class="hljs-string">\r\n</span><br>User-Agent: Mozilla/<span class="hljs-number">5.0</span> (Macintosh; Intel Mac OS X <span class="hljs-number">10.14</span>; rv:<span class="hljs-number">56.0</span>) Gecko/<span class="hljs-number">20100101</span> Firefox/<span class="hljs-number">56.0</span><span class="hljs-string">\r\n</span><br>Accept: text<span class="hljs-regexp">/html,application/xhtml+xml,application/xml;q=0.9,*/</span>*;q=<span class="hljs-number">0.8</span><span class="hljs-string">\r\n</span><br>Accept-Language: en-US,en;q=<span class="hljs-number">0.5</span><span class="hljs-string">\r\n</span><br>Cookie: session=<span class="hljs-number">3Eyiu</span>83ZSygjzgAfyGPn8VdGbKw5ifew<span class="hljs-string">\r\n</span><br>Content-Length: <span class="hljs-number">4</span><span class="hljs-string">\r\n</span><br>Transfer-Encoding: chunked<span class="hljs-string">\r\n</span><br><span class="hljs-string">\r\n</span><br><span class="hljs-number">12</span><span class="hljs-string">\r\n</span><br>GPOST / HTTP/<span class="hljs-number">1.1</span><span class="hljs-string">\r\n</span><br><span class="hljs-string">\r\n</span><br><span class="hljs-number">0</span><span class="hljs-string">\r\n</span><br><span class="hljs-string">\r\n</span><br></code></pre></td></tr></table></figure>
+
+<p><img src="/2026/06/08/HTTP%E8%AF%B7%E6%B1%82%E8%B5%B0%E7%A7%81/image-20261211143438334.png" srcset="/img/loading.gif" lazyload alt="image-20261211143438334"></p>
+<p>因为前端只处理TE请求头，因此需要读到0\r\n\r\n才算读取结束，那么此时对于这个 请求包就是完整的；</p>
+<p>后端只处理CL请求，因此读到12\r\n\r\n之后就认为这个请求结束了，后面的数据则为另一个请求，也就是</p>
+<figure class="highlight css"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs css">GPOST / HTTP/<span class="hljs-number">1.1</span>\<span class="hljs-attribute">r</span>\n<br>\<span class="hljs-attribute">r</span>\n<br><span class="hljs-number">0</span>\<span class="hljs-attribute">r</span>\n<br>\<span class="hljs-attribute">r</span>\n<br></code></pre></td></tr></table></figure>
+
+<p>会产生报错</p>
+<h2 id="TE-TE"><a href="#TE-TE" class="headerlink" title="TE-TE"></a>TE-TE</h2><p><code>TE-TE</code>就是当收到存在两个请求头的请求包时，前后端服务器都去处理TE请求头，这时实现了RFC（互联网技术标准的核心文档）的标准。不过前后端服务器不是同一种，此时就有一种方法可以对发送到额请求包 中的TE进行一些混淆操作，从而可以使其中一个服务器不处理TE请求头。从某种意义上也可以理解为是<code>CL-TE</code>或者<code>TE-CL</code></p>
+<p>数据包构造</p>
+<figure class="highlight livescript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs livescript">POST / HTTP/<span class="hljs-number">1.1</span><span class="hljs-string">\r\n</span><br>Host: ac4b1fcb1f596028803b11a2007400e4.web-security-academy.net<span class="hljs-string">\r\n</span><br>User-Agent: Mozilla/<span class="hljs-number">5.0</span> (Macintosh; Intel Mac OS X <span class="hljs-number">10.14</span>; rv:<span class="hljs-number">56.0</span>) Gecko/<span class="hljs-number">20100101</span> Firefox/<span class="hljs-number">56.0</span><span class="hljs-string">\r\n</span><br>Accept: text<span class="hljs-regexp">/html,application/xhtml+xml,application/xml;q=0.9,*/</span>*;q=<span class="hljs-number">0.8</span><span class="hljs-string">\r\n</span><br>Accept-Language: en-US,en;q=<span class="hljs-number">0.5</span><span class="hljs-string">\r\n</span><br>Cookie: session=Mew4QW7BRxkhk0p1Thny2GiXiZwZdMd8<span class="hljs-string">\r\n</span><br>Content-length: <span class="hljs-number">4</span><span class="hljs-string">\r\n</span><br>Transfer-Encoding: chunked<span class="hljs-string">\r\n</span><br>Transfer-encoding: cow<span class="hljs-string">\r\n</span><br><span class="hljs-string">\r\n</span><br><span class="hljs-number">5c</span><span class="hljs-string">\r\n</span><br>GPOST / HTTP/<span class="hljs-number">1.1</span><span class="hljs-string">\r\n</span><br>Content-Type: application/x-www-form-urlencoded<span class="hljs-string">\r\n</span><br>Content-Length: <span class="hljs-number">15</span><span class="hljs-string">\r\n</span><br><span class="hljs-string">\r\n</span><br>x=<span class="hljs-number">1</span><span class="hljs-string">\r\n</span><br><span class="hljs-number">0</span><span class="hljs-string">\r\n</span><br><span class="hljs-string">\r\n</span><br></code></pre></td></tr></table></figure>
+
+<p>需要在原请求体<code>x=1</code>的就后面加上尾随序列0</p>
+<h1 id="HTTP请求走私漏洞的查找"><a href="#HTTP请求走私漏洞的查找" class="headerlink" title="HTTP请求走私漏洞的查找"></a>HTTP请求走私漏洞的查找</h1><h2 id="使用计时技术查找HTTP请求走私漏洞"><a href="#使用计时技术查找HTTP请求走私漏洞" class="headerlink" title="使用计时技术查找HTTP请求走私漏洞"></a>使用计时技术查找HTTP请求走私漏洞</h2><p>计时技术是检测HTTP请求走私漏洞的最普遍有效的方法，具体操作就是发送请求，如果存在漏洞，这个请求将导致应用程序响应中 的时间延迟</p>
+<h3 id="使用计时技术查找CL-TE漏洞"><a href="#使用计时技术查找CL-TE漏洞" class="headerlink" title="使用计时技术查找CL-TE漏洞"></a>使用计时技术查找<code>CL-TE</code>漏洞</h3><p>如果应用程序容易受到请求走私 的CL-TE变体的 攻击，那么发送下面的数据包请求通常会导致时间延迟</p>
+<figure class="highlight http"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs http"><span class="hljs-keyword">POST</span> <span class="hljs-string">/</span> <span class="hljs-meta">HTTP/1.1</span><br><span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>test.com<br><span class="hljs-attribute">Transfer-Encoding</span><span class="hljs-punctuation">: </span>chunked<br><span class="hljs-attribute">Content-Length</span><span class="hljs-punctuation">: </span>4<br><br><span class="language-css"><span class="hljs-number">1</span></span><br><span class="language-css"><span class="hljs-selector-tag">A</span></span><br><span class="language-css"><span class="hljs-attribute">X</span></span><br></code></pre></td></tr></table></figure>
+
+<p>因为前端服务器使用CL标头，因此它将仅转发这个请求的一部分而忽略X。后端服务器使用TE标头，处理第一个块，然后等待下一个块到达。这就会导致明显的时间延迟</p>
+<h3 id="使用计时技术查找TE-CL漏洞"><a href="#使用计时技术查找TE-CL漏洞" class="headerlink" title="使用计时技术查找TE-CL漏洞"></a>使用计时技术查找<code>TE-CL</code>漏洞</h3><p>如果应用程序容易受到TE-CL变种的请求走私攻击，那么发送下面的数据包请求通常会导致时间延迟</p>
+<figure class="highlight http"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs http"><span class="hljs-keyword">POST</span> <span class="hljs-string">/</span> <span class="hljs-meta">HTTP/1.1</span><br><span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>test.com<br><span class="hljs-attribute">Transfer-Encoding</span><span class="hljs-punctuation">: </span>chunked<br><span class="hljs-attribute">Content-Length</span><span class="hljs-punctuation">: </span>6<br><br><span class="language-css"><span class="hljs-number">0</span></span><br><span class="language-css"></span><br><span class="language-css"><span class="hljs-attribute">X</span></span><br></code></pre></td></tr></table></figure>
+
+<p>因为前端服务器使用TE标头，因此它将仅转发这个请求的一部分而忽略X。后端服务器使用CL标头，而请求体正文中的内容少于CL，那么服务器就会期望正文中有更多内容，然后等待其余内容到达。这将导致明显的时间延迟。</p>
+<p>如果应用程序容易受到这个漏洞CL-TE变体的攻击，那么基于时间的TE-CL漏洞测试就有可能会破坏其他应用 程序用户。因此，要减少对应用 程序的破坏以及最大程度的减少中断，就应该先使用CL-TE测试，只有在第一个测试失败的情况下才继续进行TE-CL测试</p>
+<h2 id="使用差异响应确认HTTP请求走私漏洞"><a href="#使用差异响应确认HTTP请求走私漏洞" class="headerlink" title="使用差异响应确认HTTP请求走私漏洞"></a>使用差异响应确认HTTP请求走私漏洞</h2><p>当检测到可能的请求走私漏洞时，就可以利用这个漏洞去触发应用程序响应内容的差异来获取这个漏洞的进一步证据。这就涉及到快速连续地向应用程序发送两个请求，分别是一个攻击请求，目的是干扰下一个请求的处理，第二个就是正常请求。</p>
 
                 
               </div>
@@ -745,7 +776,7 @@
       
         <div class="license-meta-item license-meta-date">
           <div>更新于</div>
-          <div>2026年7月20日</div>
+          <div>2026年12月13日</div>
         </div>
       
       
